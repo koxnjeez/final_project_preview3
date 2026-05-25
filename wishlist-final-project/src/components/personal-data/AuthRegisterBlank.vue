@@ -20,7 +20,7 @@
     <p class="error-message" v-if="validateError">
       All fields must be filled! (password at least 6 symbols)
     </p>
-    <button type="submit" class="active-element">Submit</button>
+    <button type="submit" class="button-style">Submit</button>
     <slot name="mode-switch"></slot>
   </form>
 </template>
@@ -75,29 +75,20 @@ export default {
   height: 2.5rem;
   font-family: inherit;
   font-size: 15px;
+  font-weight: 300;
   border: 1px solid #002426;
   border-radius: 5px;
+  margin-top: 0.3rem;
+  padding-left: 0.7rem;
+  min-width: 13rem;
+  width: 100%;
 }
 .error-message {
   font-size: 14px;
   color: rgb(255, 60, 60);
   margin-bottom: 0;
 }
-label {
-  font-size: 20px;
-  margin-bottom: 0.7rem;
-}
-input {
-  margin-top: 0.3rem;
-  padding-left: 0.7rem;
-  min-width: 13rem;
-  width: 100%;
-}
 button {
-  width: 7rem;
   margin-top: 1rem;
-}
-button:active {
-  background-color: #c9c9c9;
 }
 </style>

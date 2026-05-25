@@ -52,10 +52,21 @@
     <teleport to="body">
       <modal-wish
         v-model="isModalVisible"
-        deleteButton
         message="Are you sure you want delete the note?"
-        @deleteWish="handleDelete"
-      ></modal-wish>
+        @confirm="handleDelete"
+      >
+        <template #confirmButton>
+          <button
+            class="button-style modal-button"
+            @click="
+              handleDelete();
+              isModalVisible = false;
+            "
+          >
+            Delete
+          </button>
+        </template>
+      </modal-wish>
     </teleport>
   </div>
 </template>
@@ -100,14 +111,15 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: rgba(237, 220, 255, 0.95);
-  color: black;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px) saturate(4); /* позволяет добавлять фильтры к области */
+  color: #ccc;
   box-sizing: border-box;
   width: 100%;
-  border: 4px solid #170001;
+  max-width: 47rem;
+  border: 2px solid rgba(0, 0, 0, 0.6);
   padding: 2rem 0.7rem 2rem 2rem;
   border-radius: 33px;
-  box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.5);
 }
 .wish {
   display: flex;
@@ -128,5 +140,7 @@ export default {
 .wish-text {
   margin-right: 0.7rem;
   hyphens: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 </style>

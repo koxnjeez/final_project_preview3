@@ -1,7 +1,9 @@
 <template>
   <auth-register-blank title="Sign up" @submitForm="register">
     <template #mode-switch>
-      <router-link to="/auth">Already registered?</router-link>
+      <router-link to="/auth" class="mode-switch">
+        Already registered?
+      </router-link>
     </template>
   </auth-register-blank>
 </template>
@@ -36,14 +38,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-a {
-  margin-top: 0.3rem;
-  font-size: 12px;
-  color: #bafffc;
-}
-a:active {
-  color: #a8c7ff;
-}
-</style>

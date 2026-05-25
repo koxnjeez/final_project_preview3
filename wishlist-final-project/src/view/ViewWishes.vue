@@ -7,26 +7,24 @@
       </router-link>
     </div>
     <div class="wishes" v-else>
-      <div class="add-new-wish">
-        <add-edit-wish
-          v-model="newWish"
-          ref="addEditWishRef"
-          title="Create own wishes!"
-          placeholder="Enter wish..."
-          @saveChanges="addNewWish"
-          @oversizedWish="correctWish"
-        >
-          <template #button>
-            <button
-              class="button-style"
-              @click="addNewWish"
-              :disabled="!newWish || oversizedError"
-            >
-              Add new wish
-            </button>
-          </template>
-        </add-edit-wish>
-      </div>
+      <add-edit-wish
+        v-model="newWish"
+        ref="addEditWishRef"
+        title="Create own wishes!"
+        placeholder="Enter wish..."
+        @saveChanges="addNewWish"
+        @oversizedWish="correctWish"
+      >
+        <template #button>
+          <button
+            class="button-style"
+            @click="addNewWish"
+            :disabled="!newWish || oversizedError"
+          >
+            Add wish
+          </button>
+        </template>
+      </add-edit-wish>
       <div class="wishes-list">
         <transition-group name="wish-animation">
           <wish
@@ -41,7 +39,14 @@
         <modal-wish
           v-model="oversizedError"
           message="Reached the limit. Max wish size is 200 symbols!"
-        ></modal-wish>
+          @confirm="addNewWish"
+        >
+          <template #confirmButton>
+            <button class="button-style modal-button" @click="handleConfirm">
+              Cut and add
+            </button>
+          </template>
+        </modal-wish>
       </teleport>
     </div>
   </div>
@@ -75,6 +80,10 @@ export default {
       this.newWish = this.newWish.slice(0, 200);
       this.oversizedError = true;
     },
+    handleConfirm() {
+      this.addNewWish();
+      this.oversizedError = false;
+    },
   },
 };
 </script>
@@ -90,20 +99,25 @@ export default {
   justify-content: center;
   align-items: center;
 }
-.add-new-wish {
-  width: 50%;
-}
-.wishes {
-  display: flex;
-  justify-content: space-between;
+@supports (display: grid) {
+  .wishes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .wishes-list {
+  width: 94%;
   padding-left: 0rem;
   font-family: inherit;
   font-size: 20px;
   font-weight: bold;
   margin: 1.5rem;
-  width: 46.37%;
+  justify-self: end;
+}
+label {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 0;
 }
 .wish-animation-enter-from {
   opacity: 0;

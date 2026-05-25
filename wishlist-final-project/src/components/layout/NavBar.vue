@@ -1,5 +1,5 @@
 <template>
-  <div class="header">
+  <div class="header" :class="{ scrolled: isScrolled }">
     <router-link to="/">
       <h1 class="headtext">Wishlists</h1>
     </router-link>
@@ -47,11 +47,24 @@ export default {
   data() {
     return {
       storeUser: useStoreUser(),
+      isScrolled: false,
     };
   },
   computed: {
     profileButtonLink() {
       return this.storeUser.isAuthenticated ? "/profile" : "/auth";
+    },
+  },
+  mounted() {
+    window.addEventListener("scroll", this.handleScroll);
+    this.handleScroll();
+  },
+  beforeUnmount() {
+    window.removeEventListener("scroll", this.handleScroll);
+  },
+  methods: {
+    handleScroll() {
+      this.isScrolled = window.scrollY > 20;
     },
   },
 };
@@ -60,18 +73,22 @@ export default {
 <style scoped>
 .header {
   display: flex;
-  position: relative;
-  background-color: #000000;
+  width: 100%;
+  position: fixed;
+  background-color: transparent;
   height: 4.5rem;
   align-items: center;
   justify-content: center;
-  border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+  z-index: 1;
+}
+.scrolled {
+  backdrop-filter: blur(20px);
 }
 .headtext {
-  font-family: "Courier New", monospace;
+  /* font-family: "Courier New", monospace; */
   color: #fff;
   font-size: 35px;
-  font-weight: 100;
+  font-weight: 700;
   margin: 0;
 }
 .nav-icons {
@@ -80,7 +97,31 @@ export default {
   display: flex;
   gap: 1rem;
 }
+.nav-icon {
+  color: #444;
+  position: relative;
+  padding-bottom: 0.45rem;
+}
 .nav-icon.active {
-  color: #6e64dcbe;
+  color: #ccc;
+}
+.nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.15rem;
+  width: 14px;
+  height: 3px;
+  background-color: #ccc;
+  border-radius: 20px;
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px) scaleX(0.5);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.nav-icon.active::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scaleX(1);
 }
 </style>

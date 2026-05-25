@@ -14,21 +14,17 @@
         >
           Cancel
         </button>
-        <button class="button-style" @click="deleteWish" v-if="deleteButton">
-          Delete
-        </button>
+        <slot name="confirmButton"></slot>
       </div>
     </footer>
   </dialog>
 </template>
 
 <script>
+import { onMounted, onUnmounted } from "vue";
+
 export default {
   props: {
-    deleteButton: {
-      type: Boolean,
-      default: false,
-    },
     modelValue: {
       type: Boolean,
       default: false,
@@ -38,12 +34,27 @@ export default {
       default: "Are you sure?",
     },
   },
-  emits: ["update:modelValue", "deleteWish"],
-  methods: {
-    deleteWish() {
-      this.$emit("deleteWish");
-      this.$emit("update:modelValue", false);
-    },
+  emits: ["update:modelValue", "confirm"],
+
+  setup(props, { emit }) {
+    const handleKeybord = (e) => {
+      console.log(`props.modelValue: ${props.modelValue}`);
+      if (!props.modelValue) return;
+
+      if (e.key === "Escape") {
+        emit("update:modelValue", false);
+      } else if (e.key === "Enter") {
+        emit("confirm");
+        emit("update:modelValue", false);
+      }
+    };
+
+    onMounted(() => {
+      document.addEventListener("keyup", handleKeybord);
+    });
+    onUnmounted(() => {
+      document.removeEventListener("keyup", handleKeybord);
+    });
   },
 };
 </script>
@@ -70,15 +81,19 @@ dialog {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #fff;
-  font-weight: bold;
+  color: white;
+  background-color: #e9e9e975;
+  box-shadow: 3px 3px 15px rgba(26, 146, 122, 0.7);
+  backdrop-filter: blur(3px);
+  font-weight: 700;
   border-radius: 20px;
-  /* border: 2px solid #d000ff; */
-  box-shadow: 0 0 25px #d000ff;
 }
 .buttons {
   display: flex;
   justify-content: space-between;
   gap: 0.7rem;
+}
+.cancel-button:active {
+  background-color: rgba(0, 0, 0, 0.8);
 }
 </style>

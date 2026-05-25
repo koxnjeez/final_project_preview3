@@ -3,7 +3,7 @@
     <add-edit-wish
       v-model="editedNoteContent"
       ref="addEditWishRef"
-      bgColor="red"
+      bgColor="edit"
       title="Edit current wish"
       placeholder="Enter wish..."
       @saveChanges="saveWish"
@@ -26,7 +26,20 @@
       <modal-wish
         v-model="oversizedError"
         message="Reached the limit. Max wish size is 200 symbols!"
-      ></modal-wish>
+        @confirm="saveWish"
+      >
+        <template #confirmButton>
+          <button
+            class="button-style modal-button"
+            @click="
+              saveWish();
+              oversizedError = false;
+            "
+          >
+            Cut and save
+          </button>
+        </template>
+      </modal-wish>
     </teleport>
   </div>
 </template>
@@ -34,6 +47,8 @@
 <script>
 import AddEditWish from "@/components/wishes/AddEditWish.vue";
 import ModalWish from "@/components/wishes/ModalWish.vue";
+import { onMounted, onUnmounted } from "vue";
+import { useRouter } from "vue-router";
 import { useStoreWishes } from "@/stores/storeWishes";
 
 export default {
@@ -61,10 +76,27 @@ export default {
       this.oversizedError = true;
     },
   },
-  async mounted() {
+  mounted() {
     this.editedNoteContent = this.storeWishes.getWishContent(
       this.$route.params.id,
     );
+  },
+
+  setup() {
+    const router = useRouter();
+
+    const handleKeybord = (e) => {
+      if (e.key === "Escape") {
+        router.push("/");
+      }
+    };
+
+    onMounted(() => {
+      document.addEventListener("keyup", handleKeybord);
+    });
+    onUnmounted(() => {
+      document.removeEventListener("keyup", handleKeybord);
+    });
   },
 };
 </script>
